@@ -98,7 +98,12 @@ class WeeklyScheduleCommand:
             "num_transitions_for_sequence": self.num_transitions_for_sequence,
             "day_of_week_for_sequence": self.day_of_week,
             "mode_for_sequence": self.mode,
-            "values": self.transitions,
+            # ZHA expects a flat list of ints: [time1, setpoint1, time2, setpoint2, ...]
+            "values": [
+                value
+                for transition in self.transitions
+                for value in (transition["transition_time"], transition["heat_setpoint"])
+            ],
         }
 
 
