@@ -1,0 +1,28 @@
+sync_schedule:
+  fields:
+    entry_id:
+      required: false
+      selector:
+        config_entry:
+          integration: danfoss_ally_room_manager
+sync_time:
+  fields:
+    entry_id:
+      required: false
+      selector:
+        config_entry:
+          integration: danfoss_ally_room_manager
+sync_settings:
+  fields:
+    entry_id:
+      required: false
+      selector:
+        config_entry:
+          integration: danfoss_ally_room_manager
+sync_temperature:
+  fields:
+    entry_id:
+      required: false
+      selector:
+        config_entry:
+          integration: danfoss_ally_room_manager

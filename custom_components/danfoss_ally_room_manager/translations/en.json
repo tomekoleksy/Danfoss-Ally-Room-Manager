@@ -1,0 +1,180 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Danfoss Ally Room Setup",
+        "description": "Select the ZHA Danfoss Ally TRV, external room temperature sensor, and window contact sensor(s).",
+        "data": {
+          "room_name": "Room name",
+          "climate_entity": "Danfoss Ally TRV (ZHA)",
+          "external_temp_entity": "External temperature sensor",
+          "window_entities": "Window contact sensor(s)",
+          "ieee_override": "Manual Zigbee IEEE address (optional)"
+        }
+      },
+      "behavior": {
+        "title": "Temperature & Window Sync",
+        "description": "Configure how often external temperature is pushed (Danfoss resets after ~35 min without updates) and debounce delays for window sensors.",
+        "data": {
+          "temp_refresh_minutes": "External temperature refresh interval",
+          "temp_min_delta": "Minimum temperature change for immediate push",
+          "window_open_delay": "Window open delay",
+          "window_close_delay": "Window close delay",
+          "radiator_covered": "Radiator is covered / obstructed"
+        }
+      },
+      "device_settings": {
+        "title": "Danfoss Ally Hardware Settings",
+        "description": "Configure internal schedule mode, physical lock, display orientation, and temperature limits.",
+        "data": {
+          "schedule_enabled": "Enable internal TRV schedule",
+          "child_lock": "Child lock (keypad lockout)",
+          "viewing_direction_flipped": "Flip display 180°",
+          "min_temp": "Minimum setpoint temperature",
+          "max_temp": "Maximum setpoint temperature",
+          "exercise_day": "Weekly valve exercise day"
+        }
+      },
+      "schedule": {
+        "title": "Weekly Heating Schedule",
+        "description": "Enter up to 6 chronological transitions per group in 'HH:MM=TEMP' format, e.g. '06:00=21.0, 08:30=18.5, 16:00=21.5, 22:30=17.5'.",
+        "data": {
+          "per_day_schedule": "Configure each day of the week separately",
+          "schedule_workdays": "Monday - Friday",
+          "schedule_weekend": "Saturday - Sunday"
+        }
+      },
+      "schedule_daily": {
+        "title": "Per-Day Heating Schedule",
+        "description": "Enter up to 6 chronological transitions per day in 'HH:MM=TEMP' format.",
+        "data": {
+          "monday": "Monday",
+          "tuesday": "Tuesday",
+          "wednesday": "Wednesday",
+          "thursday": "Thursday",
+          "friday": "Friday",
+          "saturday": "Saturday",
+          "sunday": "Sunday"
+        }
+      }
+    },
+    "error": {
+      "not_zha_device": "Could not resolve a ZHA Zigbee IEEE address for the selected climate entity.",
+      "invalid_ieee": "Invalid IEEE address. Expected format: xx:xx:xx:xx:xx:xx:xx:xx.",
+      "min_greater_than_max": "Minimum temperature cannot be greater than maximum temperature.",
+      "schedule_empty": "Schedule cannot be empty.",
+      "schedule_too_many_transitions": "Danfoss Ally supports at most 6 transitions per day.",
+      "schedule_invalid_format": "Invalid format. Use 'HH:MM=TEMP' separated by commas, e.g. '06:00=21.0, 22:00=18.0'.",
+      "schedule_invalid_time": "Time must be a valid 24h value between 00:00 and 23:59.",
+      "schedule_not_chronological": "Transitions must be strictly chronological.",
+      "schedule_temp_out_of_range": "Temperature must be between 5.0°C and 35.0°C."
+    },
+    "abort": {
+      "already_configured": "This Danfoss Ally TRV is already configured in Danfoss Ally Room Manager."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Danfoss Ally Room Setup",
+        "description": "Update room name, external temperature sensor, window sensors, or manual IEEE override.",
+        "data": {
+          "room_name": "Room name",
+          "external_temp_entity": "External temperature sensor",
+          "window_entities": "Window contact sensor(s)",
+          "ieee_override": "Manual Zigbee IEEE address (optional)"
+        }
+      },
+      "behavior": {
+        "title": "Temperature & Window Sync",
+        "data": {
+          "temp_refresh_minutes": "External temperature refresh interval",
+          "temp_min_delta": "Minimum temperature change for immediate push",
+          "window_open_delay": "Window open delay",
+          "window_close_delay": "Window close delay",
+          "radiator_covered": "Radiator is covered / obstructed"
+        }
+      },
+      "device_settings": {
+        "title": "Danfoss Ally Hardware Settings",
+        "data": {
+          "schedule_enabled": "Enable internal TRV schedule",
+          "child_lock": "Child lock (keypad lockout)",
+          "viewing_direction_flipped": "Flip display 180°",
+          "min_temp": "Minimum setpoint temperature",
+          "max_temp": "Maximum setpoint temperature",
+          "exercise_day": "Weekly valve exercise day"
+        }
+      },
+      "schedule": {
+        "title": "Weekly Heating Schedule",
+        "description": "Enter up to 6 chronological transitions per group in 'HH:MM=TEMP' format.",
+        "data": {
+          "per_day_schedule": "Configure each day of the week separately",
+          "schedule_workdays": "Monday - Friday",
+          "schedule_weekend": "Saturday - Sunday"
+        }
+      },
+      "schedule_daily": {
+        "title": "Per-Day Heating Schedule",
+        "data": {
+          "monday": "Monday",
+          "tuesday": "Tuesday",
+          "wednesday": "Wednesday",
+          "thursday": "Thursday",
+          "friday": "Friday",
+          "saturday": "Saturday",
+          "sunday": "Sunday"
+        }
+      }
+    },
+    "error": {
+      "not_zha_device": "Could not resolve a ZHA Zigbee IEEE address for this TRV.",
+      "invalid_ieee": "Invalid IEEE address. Expected format: xx:xx:xx:xx:xx:xx:xx:xx.",
+      "min_greater_than_max": "Minimum temperature cannot be greater than maximum temperature.",
+      "schedule_empty": "Schedule cannot be empty.",
+      "schedule_too_many_transitions": "Danfoss Ally supports at most 6 transitions per day.",
+      "schedule_invalid_format": "Invalid format. Use 'HH:MM=TEMP' separated by commas, e.g. '06:00=21.0, 22:00=18.0'.",
+      "schedule_invalid_time": "Time must be a valid 24h value between 00:00 and 23:59.",
+      "schedule_not_chronological": "Transitions must be strictly chronological.",
+      "schedule_temp_out_of_range": "Temperature must be between 5.0°C and 35.0°C."
+    }
+  },
+  "selector": {
+    "exercise_day": {
+      "options": {
+        "monday": "Monday",
+        "tuesday": "Tuesday",
+        "wednesday": "Wednesday",
+        "thursday": "Thursday",
+        "friday": "Friday",
+        "saturday": "Saturday",
+        "sunday": "Sunday",
+        "disabled": "Disabled"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "external_temp_sent": { "name": "External temperature sent" },
+      "sync_status": { "name": "Sync status" },
+      "schedule_summary": { "name": "Schedule summary" },
+      "trv_ieee": { "name": "TRV IEEE address" }
+    },
+    "binary_sensor": {
+      "room_window_open": { "name": "Room window open" },
+      "external_temp_stale": { "name": "External temperature stale" }
+    },
+    "switch": {
+      "schedule_enabled": { "name": "Internal schedule" },
+      "radiator_covered": { "name": "Radiator covered" },
+      "child_lock": { "name": "Child lock" }
+    },
+    "button": {
+      "sync_schedule": { "name": "Sync schedule now" },
+      "sync_time": { "name": "Sync time now" },
+      "sync_settings": { "name": "Sync settings now" },
+      "sync_temperature": { "name": "Push external temperature now" }
+    }
+  }
+}

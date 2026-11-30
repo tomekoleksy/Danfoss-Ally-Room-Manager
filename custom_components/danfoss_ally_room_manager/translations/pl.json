@@ -1,0 +1,180 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Konfiguracja pokoju Danfoss Ally",
+        "description": "Wybierz głowicę Danfoss Ally z ZHA, zewnętrzny termometr oraz czujnik(i) otwarcia okien.",
+        "data": {
+          "room_name": "Nazwa pokoju",
+          "climate_entity": "Głowica Danfoss Ally (ZHA)",
+          "external_temp_entity": "Zewnętrzny termometr",
+          "window_entities": "Czujnik(i) otwarcia okien",
+          "ieee_override": "Ręczny adres IEEE Zigbee (opcjonalnie)"
+        }
+      },
+      "behavior": {
+        "title": "Synchronizacja temperatury i okien",
+        "description": "Skonfiguruj częstotliwość wysyłania temperatury (głowica resetuje zewnętrzny odczyt po ~35 min bez aktualizacji) oraz opóźnienia dla okien.",
+        "data": {
+          "temp_refresh_minutes": "Interwał odświeżania temperatury zewnętrznej",
+          "temp_min_delta": "Minimalna zmiana temperatury do natychmiastowego wysłania",
+          "window_open_delay": "Opóźnienie reakcji na otwarcie okna",
+          "window_close_delay": "Opóźnienie reakcji na zamknięcie okna",
+          "radiator_covered": "Grzejnik zakryty / zabudowany"
+        }
+      },
+      "device_settings": {
+        "title": "Ustawienia sprzętowe głowicy Danfoss Ally",
+        "description": "Skonfiguruj wbudowany harmonogram, blokadę rodzicielską, obrót ekranu i limity temperatur.",
+        "data": {
+          "schedule_enabled": "Włącz wbudowany harmonogram na głowicy",
+          "child_lock": "Blokada rodzicielska (blokada przycisków)",
+          "viewing_direction_flipped": "Obróć wyświetlacz o 180°",
+          "min_temp": "Minimalna temperatura zadana",
+          "max_temp": "Maksymalna temperatura zadana",
+          "exercise_day": "Dzień tygodniowego rozruchu zaworu"
+        }
+      },
+      "schedule": {
+        "title": "Harmonogram tygodniowy (wgrywany na głowicę)",
+        "description": "Podaj maksymalnie 6 przełączeń dziennie w formacie 'GG:MM=TEMP' w kolejności chronologicznej, np. '06:00=21.0, 08:30=18.5, 16:00=21.5, 22:30=17.5'.",
+        "data": {
+          "per_day_schedule": "Skonfiguruj każdy dzień tygodnia osobno",
+          "schedule_workdays": "Poniedziałek - Piątek",
+          "schedule_weekend": "Sobota - Niedziela"
+        }
+      },
+      "schedule_daily": {
+        "title": "Harmonogram dla każdego dnia osobno",
+        "description": "Podaj maksymalnie 6 przełączeń dla każdego dnia w formacie 'GG:MM=TEMP'.",
+        "data": {
+          "monday": "Poniedziałek",
+          "tuesday": "Wtorek",
+          "wednesday": "Środa",
+          "thursday": "Czwartek",
+          "friday": "Piątek",
+          "saturday": "Sobota",
+          "sunday": "Niedziela"
+        }
+      }
+    },
+    "error": {
+      "not_zha_device": "Nie udało się odczytać adresu IEEE ZHA dla wybranej głowicy.",
+      "invalid_ieee": "Nieprawidłowy adres IEEE. Oczekiwany format: xx:xx:xx:xx:xx:xx:xx:xx.",
+      "min_greater_than_max": "Temperatura minimalna nie może być wyższa niż maksymalna.",
+      "schedule_empty": "Harmonogram nie może być pusty.",
+      "schedule_too_many_transitions": "Danfoss Ally obsługuje maksymalnie 6 przełączeń dziennie.",
+      "schedule_invalid_format": "Błędny format. Użyj 'GG:MM=TEMP' oddzielonych przecinkiem, np. '06:00=21.0, 22:00=18.0'.",
+      "schedule_invalid_time": "Godzina musi mieścić się w zakresie 00:00 - 23:59.",
+      "schedule_not_chronological": "Godziny przełączeń muszą być ustawione ściśle rosnąco.",
+      "schedule_temp_out_of_range": "Temperatura musi mieścić się w zakresie od 5.0°C do 35.0°C."
+    },
+    "abort": {
+      "already_configured": "Ta głowica Danfoss Ally jest już skonfigurowana w Danfoss Ally Room Manager."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Konfiguracja pokoju Danfoss Ally",
+        "description": "Zmień nazwę pokoju, termometr zewnętrzny, czujniki okien lub ręczny adres IEEE.",
+        "data": {
+          "room_name": "Nazwa pokoju",
+          "external_temp_entity": "Zewnętrzny termometr",
+          "window_entities": "Czujnik(i) otwarcia okien",
+          "ieee_override": "Ręczny adres IEEE Zigbee (opcjonalnie)"
+        }
+      },
+      "behavior": {
+        "title": "Synchronizacja temperatury i okien",
+        "data": {
+          "temp_refresh_minutes": "Interwał odświeżania temperatury zewnętrznej",
+          "temp_min_delta": "Minimalna zmiana temperatury do natychmiastowego wysłania",
+          "window_open_delay": "Opóźnienie reakcji na otwarcie okna",
+          "window_close_delay": "Opóźnienie reakcji na zamknięcie okna",
+          "radiator_covered": "Grzejnik zakryty / zabudowany"
+        }
+      },
+      "device_settings": {
+        "title": "Ustawienia sprzętowe głowicy Danfoss Ally",
+        "data": {
+          "schedule_enabled": "Włącz wbudowany harmonogram na głowicy",
+          "child_lock": "Blokada rodzicielska (blokada przycisków)",
+          "viewing_direction_flipped": "Obróć wyświetlacz o 180°",
+          "min_temp": "Minimalna temperatura zadana",
+          "max_temp": "Maksymalna temperatura zadana",
+          "exercise_day": "Dzień tygodniowego rozruchu zaworu"
+        }
+      },
+      "schedule": {
+        "title": "Harmonogram tygodniowy (wgrywany na głowicę)",
+        "description": "Podaj maksymalnie 6 przełączeń dziennie w formacie 'GG:MM=TEMP'.",
+        "data": {
+          "per_day_schedule": "Skonfiguruj każdy dzień tygodnia osobno",
+          "schedule_workdays": "Poniedziałek - Piątek",
+          "schedule_weekend": "Sobota - Niedziela"
+        }
+      },
+      "schedule_daily": {
+        "title": "Harmonogram dla każdego dnia osobno",
+        "data": {
+          "monday": "Poniedziałek",
+          "tuesday": "Wtorek",
+          "wednesday": "Środa",
+          "thursday": "Czwartek",
+          "friday": "Piątek",
+          "saturday": "Sobota",
+          "sunday": "Niedziela"
+        }
+      }
+    },
+    "error": {
+      "not_zha_device": "Nie udało się odczytać adresu IEEE ZHA dla tej głowicy.",
+      "invalid_ieee": "Nieprawidłowy adres IEEE. Oczekiwany format: xx:xx:xx:xx:xx:xx:xx:xx.",
+      "min_greater_than_max": "Temperatura minimalna nie może być wyższa niż maksymalna.",
+      "schedule_empty": "Harmonogram nie może być pusty.",
+      "schedule_too_many_transitions": "Danfoss Ally obsługuje maksymalnie 6 przełączeń dziennie.",
+      "schedule_invalid_format": "Błędny format. Użyj 'GG:MM=TEMP' oddzielonych przecinkiem, np. '06:00=21.0, 22:00=18.0'.",
+      "schedule_invalid_time": "Godzina musi mieścić się w zakresie 00:00 - 23:59.",
+      "schedule_not_chronological": "Godziny przełączeń muszą być ustawione ściśle rosnąco.",
+      "schedule_temp_out_of_range": "Temperatura musi mieścić się w zakresie od 5.0°C do 35.0°C."
+    }
+  },
+  "selector": {
+    "exercise_day": {
+      "options": {
+        "monday": "Poniedziałek",
+        "tuesday": "Wtorek",
+        "wednesday": "Środa",
+        "thursday": "Czwartek",
+        "friday": "Piątek",
+        "saturday": "Sobota",
+        "sunday": "Niedziela",
+        "disabled": "Wyłączony"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "external_temp_sent": { "name": "Wysłana temperatura zewnętrzna" },
+      "sync_status": { "name": "Status synchronizacji" },
+      "schedule_summary": { "name": "Podsumowanie harmonogramu" },
+      "trv_ieee": { "name": "Adres IEEE głowicy" }
+    },
+    "binary_sensor": {
+      "room_window_open": { "name": "Okno w pokoju otwarte" },
+      "external_temp_stale": { "name": "Nieaktualna temperatura zewnętrzna" }
+    },
+    "switch": {
+      "schedule_enabled": { "name": "Harmonogram w głowicy" },
+      "radiator_covered": { "name": "Grzejnik zakryty" },
+      "child_lock": { "name": "Blokada rodzicielska" }
+    },
+    "button": {
+      "sync_schedule": { "name": "Wgraj harmonogram teraz" },
+      "sync_time": { "name": "Synchronizuj czas teraz" },
+      "sync_settings": { "name": "Wyślij ustawienia teraz" },
+      "sync_temperature": { "name": "Wyślij temperaturę teraz" }
+    }
+  }
+}

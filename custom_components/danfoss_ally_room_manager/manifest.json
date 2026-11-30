@@ -1,0 +1,11 @@
+{
+  "domain": "danfoss_ally_room_manager",
+  "name": "Danfoss Ally Room Manager",
+  "codeowners": [],
+  "config_flow": true,
+  "dependencies": ["zha"],
+  "documentation": "https://github.com/local/danfoss-ally-room-manager",
+  "iot_class": "local_push",
+  "requirements": [],
+  "version": "0.1.0"
+}
