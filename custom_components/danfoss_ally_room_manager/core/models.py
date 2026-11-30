@@ -96,8 +96,8 @@ class WeeklyScheduleCommand:
         """Return params dictionary for zha.issue_zigbee_cluster_command."""
         return {
             "num_transitions_for_sequence": self.num_transitions_for_sequence,
-            "day_of_week": self.day_of_week,
-            "mode": self.mode,
+            "day_of_week_for_sequence": self.day_of_week,
+            "mode_for_sequence": self.mode,
             "transitions": self.transitions,
         }
 
