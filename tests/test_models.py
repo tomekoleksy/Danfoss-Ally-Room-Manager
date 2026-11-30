@@ -102,7 +102,7 @@ class TestZclBuildersAndConversions(unittest.TestCase):
         commands = build_weekly_schedule_commands(schedule)
         self.assertEqual(len(commands), 2)
         self.assertEqual(commands[0].day_of_week, 62)  # Mon-Fri
-        self.assertEqual(commands[0].num_of_transitions, 2)
+        self.assertEqual(commands[0].num_transitions_for_sequence, 2)
         self.assertEqual(
             commands[0].transitions,
             [

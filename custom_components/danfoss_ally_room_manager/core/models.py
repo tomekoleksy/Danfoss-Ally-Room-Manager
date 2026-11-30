@@ -89,13 +89,13 @@ class WeeklyScheduleCommand:
 
     day_of_week: int
     mode: int
-    num_of_transitions: int
+    num_transitions_for_sequence: int
     transitions: list[dict[str, int]]
 
     def to_service_params(self) -> dict[str, Any]:
         """Return params dictionary for zha.issue_zigbee_cluster_command."""
         return {
-            "num_of_transitions": self.num_of_transitions,
+            "num_transitions_for_sequence": self.num_transitions_for_sequence,
             "day_of_week": self.day_of_week,
             "mode": self.mode,
             "transitions": self.transitions,
@@ -331,7 +331,7 @@ def build_weekly_schedule_commands(
             WeeklyScheduleCommand(
                 day_of_week=day_mask,
                 mode=SCHEDULE_MODE_HEAT,
-                num_of_transitions=len(slots),
+                num_transitions_for_sequence=len(slots),
                 transitions=[slot.to_zcl_transition() for slot in slots],
             )
         )
