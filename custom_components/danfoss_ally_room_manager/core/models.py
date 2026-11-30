@@ -98,7 +98,7 @@ class WeeklyScheduleCommand:
             "num_transitions_for_sequence": self.num_transitions_for_sequence,
             "day_of_week_for_sequence": self.day_of_week,
             "mode_for_sequence": self.mode,
-            "transitions": self.transitions,
+            "values": self.transitions,
         }
 
 

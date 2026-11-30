@@ -151,7 +151,9 @@ class TestZhaClient(unittest.IsolatedAsyncioTestCase):
         cmd_call = self.hass.services.calls[2]
         self.assertEqual(cmd_call[1], ZHA_SERVICE_ISSUE_COMMAND)
         self.assertEqual(cmd_call[2]["command"], CMD_SET_WEEKLY_SCHEDULE)
-        self.assertEqual(cmd_call[2]["params"]["day_of_week"], 127)
+        self.assertEqual(cmd_call[2]["params"]["day_of_week_for_sequence"], 127)
+        self.assertEqual(cmd_call[2]["params"]["mode_for_sequence"], 1)
+        self.assertIn("values", cmd_call[2]["params"])
         self.assertEqual(cmd_call[2]["params"]["num_transitions_for_sequence"], 2)
 
 
