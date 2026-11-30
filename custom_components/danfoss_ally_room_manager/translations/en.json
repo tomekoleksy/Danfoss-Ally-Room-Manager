@@ -32,7 +32,8 @@
           "viewing_direction_flipped": "Flip display 180°",
           "min_temp": "Minimum setpoint temperature",
           "max_temp": "Maximum setpoint temperature",
-          "exercise_day": "Weekly valve exercise day"
+          "exercise_day": "Weekly valve exercise day",
+          "exercise_time": "Weekly valve exercise time"
         }
       },
       "schedule": {
@@ -103,7 +104,8 @@
           "viewing_direction_flipped": "Flip display 180°",
           "min_temp": "Minimum setpoint temperature",
           "max_temp": "Maximum setpoint temperature",
-          "exercise_day": "Weekly valve exercise day"
+          "exercise_day": "Weekly valve exercise day",
+          "exercise_time": "Weekly valve exercise time"
         }
       },
       "schedule": {

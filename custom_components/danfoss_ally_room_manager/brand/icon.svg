@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFA94D"/>
+      <stop offset="1" stop-color="#E8501E"/>
+    </linearGradient>
+  </defs>
+
+  <!-- background tile -->
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+
+  <!-- valve stem connecting head and radiator -->
+  <rect x="244" y="236" width="24" height="70" fill="#FFFFFF"/>
+
+  <!-- radiator body (dominant element) -->
+  <rect x="120" y="290" width="272" height="130" rx="18" fill="#FFFFFF"/>
+  <g stroke="#F08A4B" stroke-width="8" stroke-linecap="round">
+    <line x1="152" y1="312" x2="152" y2="398"/>
+    <line x1="192" y1="312" x2="192" y2="398"/>
+    <line x1="232" y1="312" x2="232" y2="398"/>
+    <line x1="272" y1="312" x2="272" y2="398"/>
+    <line x1="312" y1="312" x2="312" y2="398"/>
+    <line x1="352" y1="312" x2="352" y2="398"/>
+  </g>
+  <!-- radiator brackets -->
+  <rect x="140" y="418" width="22" height="28" rx="5" fill="#FFFFFF"/>
+  <rect x="350" y="418" width="22" height="28" rx="5" fill="#FFFFFF"/>
+
+  <!-- thermostat head (smaller) -->
+  <circle cx="256" cy="180" r="60" fill="#FFFFFF"/>
+  <circle cx="256" cy="180" r="44" fill="#FFF1E6"/>
+  <!-- scale ticks -->
+  <circle cx="256" cy="180" r="52" fill="none" stroke="#F4A261" stroke-width="5" stroke-dasharray="3 10"/>
+  <!-- setpoint pointer -->
+  <line x1="256" y1="180" x2="286" y2="150" stroke="#E8501E" stroke-width="9" stroke-linecap="round"/>
+  <circle cx="256" cy="180" r="8" fill="#E8501E"/>
+
+  <!-- open window badge (left) -->
+  <circle cx="96" cy="128" r="44" fill="#FFFFFF"/>
+  <!-- window frame with cross bar -->
+  <!-- window: solid frame with four glass panes -->
+  <rect x="82" y="106" width="40" height="44" rx="3" fill="#E8501E"/>
+  <rect x="87" y="111" width="12" height="16" rx="1" fill="#FFFFFF"/>
+  <rect x="103" y="111" width="12" height="16" rx="1" fill="#FFFFFF"/>
+  <rect x="87" y="131" width="12" height="14" rx="1" fill="#FFFFFF"/>
+  <rect x="103" y="131" width="12" height="14" rx="1" fill="#FFFFFF"/>
+  <!-- opened casement swinging out to the left -->
+  <polygon points="82,106 62,116 62,140 82,150" fill="#E8501E"/>
+  <polygon points="78,116 68,121 68,135 78,140" fill="#FFFFFF"/>
+
+  <!-- external thermometer badge (right) -->
+  <circle cx="416" cy="128" r="44" fill="#FFFFFF"/>
+  <rect x="410" y="100" width="12" height="44" rx="6" fill="#E8501E"/>
+  <circle cx="416" cy="152" r="11" fill="#E8501E"/>
+  <rect x="414" y="118" width="4" height="28" fill="#FFFFFF"/>
+</svg>

@@ -15,6 +15,7 @@ install_ha_stubs()
 
 from custom_components.danfoss_ally_room_manager.const import (  # noqa: E402
     CONF_CLIMATE_ENTITY,
+    CONF_EXERCISE_TIME,
     CONF_EXTERNAL_TEMP_ENTITY,
     CONF_PER_DAY_SCHEDULE,
     CONF_ROOM_NAME,
@@ -32,6 +33,7 @@ from custom_components.danfoss_ally_room_manager.core.models import (  # noqa: E
     format_schedule_text,
     is_valid_ieee,
     parse_schedule_text,
+    parse_time_of_day,
     zigbee_epoch_seconds,
     zigbee_tz_offset_seconds,
 )
@@ -142,6 +144,40 @@ class TestZclBuildersAndConversions(unittest.TestCase):
         self.assertEqual(zigbee_tz_offset_seconds(dt), 3600)
         self.assertTrue(is_valid_ieee("00:15:8d:00:01:ab:cd:ef"))
         self.assertFalse(is_valid_ieee("00:15:8d"))
+
+
+class TestExerciseTime(unittest.TestCase):
+    def test_parse_time_of_day_accepts_hh_mm_and_hh_mm_ss(self) -> None:
+        self.assertEqual(parse_time_of_day("11:00"), 660)
+        self.assertEqual(parse_time_of_day("06:30:00"), 390)
+        self.assertEqual(parse_time_of_day("23:59"), 1439)
+
+    def test_parse_time_of_day_rejects_invalid_values(self) -> None:
+        self.assertIsNone(parse_time_of_day("24:00"))
+        self.assertIsNone(parse_time_of_day("12:60"))
+        self.assertIsNone(parse_time_of_day("noon"))
+        self.assertIsNone(parse_time_of_day(None))
+
+    def test_room_config_defaults_exercise_time_to_eleven(self) -> None:
+        cfg = RoomConfig.from_mapping(
+            {
+                CONF_ROOM_NAME: "Salon",
+                CONF_CLIMATE_ENTITY: "climate.salon",
+                CONF_EXTERNAL_TEMP_ENTITY: "sensor.salon_temp",
+            }
+        )
+        self.assertEqual(cfg.exercise_minutes, 660)
+
+    def test_room_config_uses_configured_exercise_time(self) -> None:
+        cfg = RoomConfig.from_mapping(
+            {
+                CONF_ROOM_NAME: "Salon",
+                CONF_CLIMATE_ENTITY: "climate.salon",
+                CONF_EXTERNAL_TEMP_ENTITY: "sensor.salon_temp",
+                CONF_EXERCISE_TIME: "06:45:00",
+            }
+        )
+        self.assertEqual(cfg.exercise_minutes, 405)
 
 
 if __name__ == "__main__":

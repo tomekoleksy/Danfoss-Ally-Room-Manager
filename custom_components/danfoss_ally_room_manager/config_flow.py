@@ -16,6 +16,7 @@ from .const import (
     CONF_CHILD_LOCK,
     CONF_CLIMATE_ENTITY,
     CONF_EXERCISE_DAY,
+    CONF_EXERCISE_TIME,
     CONF_EXTERNAL_TEMP_ENTITY,
     CONF_IEEE_OVERRIDE,
     CONF_MAX_TEMP,
@@ -33,6 +34,7 @@ from .const import (
     CONF_WINDOW_ENTITIES,
     CONF_WINDOW_OPEN_DELAY,
     DAY_KEYS,
+    DEFAULT_EXERCISE_TIME,
     DEFAULT_MAX_TEMP,
     DEFAULT_MIN_TEMP,
     DEFAULT_SCHEDULE_WEEKEND,
@@ -208,6 +210,10 @@ def _build_device_settings_schema(defaults: Mapping[str, Any]) -> vol.Schema:
                     mode=selector.SelectSelectorMode.DROPDOWN,
                 )
             ),
+            vol.Required(
+                CONF_EXERCISE_TIME,
+                default=defaults.get(CONF_EXERCISE_TIME, DEFAULT_EXERCISE_TIME),
+            ): selector.TimeSelector(),
         }
     )
 

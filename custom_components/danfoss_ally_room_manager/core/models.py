@@ -12,6 +12,7 @@ from ..const import (
     CONF_CHILD_LOCK,
     CONF_CLIMATE_ENTITY,
     CONF_EXERCISE_DAY,
+    CONF_EXERCISE_TIME,
     CONF_EXTERNAL_TEMP_ENTITY,
     CONF_IEEE_OVERRIDE,
     CONF_MAX_TEMP,
@@ -30,6 +31,7 @@ from ..const import (
     CONF_WINDOW_OPEN_DELAY,
     DAY_BITMASK,
     DAY_KEYS,
+    DEFAULT_EXERCISE_MINUTES,
     DEFAULT_MAX_TEMP,
     DEFAULT_MIN_TEMP,
     DEFAULT_SCHEDULE_WEEKEND,
@@ -48,6 +50,7 @@ from ..const import (
 ZIGBEE_EPOCH = datetime(2000, 1, 1, 0, 0, 0, tzinfo=timezone.utc)
 _IEEE_PATTERN = re.compile(r"^([0-9a-fA-F]{2}:){7}[0-9a-fA-F]{2}$")
 _SLOT_PATTERN = re.compile(r"^(\d{1,2}):(\d{2})\s*=\s*(-?\d+(?:[.,]\d+)?)$")
+_TIME_OF_DAY_PATTERN = re.compile(r"^(\d{1,2}):(\d{2})(?::(\d{2}))?$")
 
 
 class ScheduleParseError(ValueError):
@@ -142,6 +145,7 @@ class RoomConfig:
     min_temp: float
     max_temp: float
     exercise_day: str
+    exercise_minutes: int
 
     per_day_schedule: bool
     weekly_schedule: WeeklySchedule
@@ -199,6 +203,10 @@ class RoomConfig:
         if exercise_day not in EXERCISE_DAY_OPTIONS:
             exercise_day = "thursday"
 
+        exercise_minutes = parse_time_of_day(merged.get(CONF_EXERCISE_TIME))
+        if exercise_minutes is None:
+            exercise_minutes = DEFAULT_EXERCISE_MINUTES
+
         min_temp = float(merged.get(CONF_MIN_TEMP, DEFAULT_MIN_TEMP))
         max_temp = float(merged.get(CONF_MAX_TEMP, DEFAULT_MAX_TEMP))
         if min_temp > max_temp:
@@ -229,10 +237,22 @@ class RoomConfig:
             min_temp=min_temp,
             max_temp=max_temp,
             exercise_day=exercise_day,
+            exercise_minutes=exercise_minutes,
             per_day_schedule=per_day,
             weekly_schedule=WeeklySchedule(days=days_map),
             raw_schedule_fields=raw_fields,
         )
+
+
+def parse_time_of_day(value: Any) -> int | None:
+    """Parse 'HH:MM' or 'HH:MM:SS' into minutes since midnight; None if invalid."""
+    match = _TIME_OF_DAY_PATTERN.match(str(value or "").strip())
+    if not match:
+        return None
+    hour, minute = int(match.group(1)), int(match.group(2))
+    if hour > 23 or minute > 59:
+        return None
+    return hour * 60 + minute
 
 
 def parse_schedule_text(text: str) -> list[ScheduleSlot]:

@@ -286,6 +286,9 @@ class AllyRoomManager:
                 ieee, self.config.min_temp, self.config.max_temp
             )
             await self.client.async_write_exercise_day(ieee, self.config.exercise_day)
+            await self.client.async_write_exercise_time(
+                ieee, self.config.exercise_minutes
+            )
             self.last_settings_sync_at = dt_util.utcnow()
             self._record_ok()
         except Exception as err:  # noqa: BLE001

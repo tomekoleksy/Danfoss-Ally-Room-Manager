@@ -11,6 +11,7 @@ from homeassistant.helpers import device_registry as dr, entity_registry as er
 
 from ..const import (
     ATTR_EXERCISE_DAY_OF_WEEK,
+    ATTR_EXERCISE_TRIGGER_TIME,
     ATTR_EXTERNAL_MEASURED_ROOM_SENSOR,
     ATTR_EXTERNAL_OPEN_WINDOW_DETECTED,
     ATTR_KEYPAD_LOCKOUT,
@@ -253,6 +254,16 @@ class ZhaDanfossClient:
             CLUSTER_THERMOSTAT,
             ATTR_EXERCISE_DAY_OF_WEEK,
             day_code,
+            manufacturer=DANFOSS_MANUFACTURER_CODE,
+        )
+
+    async def async_write_exercise_time(self, ieee: str, minutes: int) -> None:
+        """Set weekly valve exercise start time, minutes since midnight (0x4011)."""
+        await self.async_set_attribute(
+            ieee,
+            CLUSTER_THERMOSTAT,
+            ATTR_EXERCISE_TRIGGER_TIME,
+            minutes,
             manufacturer=DANFOSS_MANUFACTURER_CODE,
         )
 

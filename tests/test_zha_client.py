@@ -54,6 +54,15 @@ class TestZhaClient(unittest.IsolatedAsyncioTestCase):
         dr.async_get(self.hass).devices.clear()
         self.client = ZhaDanfossClient(self.hass)
 
+    async def test_write_exercise_time_uses_danfoss_manufacturer_attribute(self) -> None:
+        await self.client.async_write_exercise_time("aa:bb:cc:dd:ee:ff:00:11", 390)
+        domain, service, data, blocking = self.hass.services.calls[-1]
+        self.assertEqual(service, "set_zigbee_cluster_attribute")
+        self.assertEqual(data["cluster_id"], 0x0201)
+        self.assertEqual(data["attribute"], 0x4011)
+        self.assertEqual(data["value"], 390)
+        self.assertEqual(data["manufacturer"], 0x1246)
+
     def test_resolve_ieee_from_zha_device_registry(self) -> None:
         er.async_get(self.hass).entities["climate.salon"] = FakeEntityEntry(
             entity_id="climate.salon",

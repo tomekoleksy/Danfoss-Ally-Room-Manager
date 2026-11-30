@@ -6,7 +6,7 @@ Kompleksowa integracja Home Assistant (ZHA) do zarządzania pokojem z głowicą 
 - okresowe oraz progowe przekazywanie temperatury z zewnętrznego termometru (np. Xiaomi Miot) do rejestru `0x4015` głowicy (bez ryzyka 35-minutowego timeoutu Danfossa),
 - agregacja jednego lub wielu czujników otwarcia okien (np. Aqara T1) z konfigurowalnym opóźnieniem otwarcia i zamknięcia wysyłana do rejestru `0x4003`,
 - wgrywanie **harmonogramu tygodniowego** bezpośrednio do pamięci głowicy (`set_weekly_schedule` na klastrze `0x0201`) wraz z okresową synchronizacją zegara RTC (`0x000A`), dzięki czemu harmonogram działa również wtedy, gdy HA nie działa,
-- konfiguracja sprzętowa głowicy z jednego miejsca: tryb grzejnika zakrytego (`0x4016`), blokada rodzicielska (`0x0204/0x0001`), obrót ekranu o 180° (`0x0204/0x4000`), limity min/max temperatury (`0x0015`/`0x0016`) oraz dzień rozruchu zaworu (`0x4010`).
+- konfiguracja sprzętowa głowicy z jednego miejsca: tryb grzejnika zakrytego (`0x4016`), blokada rodzicielska (`0x0204/0x0001`), obrót ekranu o 180° (`0x0204/0x4000`), limity min/max temperatury (`0x0015`/`0x0016`) oraz dzień i godzina rozruchu zaworu (`0x4010`/`0x4011`).
 
 Integracja działa jako **kontroler w tle** na istniejącej encji `climate` z ZHA — nie tworzy duplikatów termostatów, a dla każdego pokoju wystawia jedno urządzenie z encjami statusu, przełącznikami i przyciskami synchronizacji.
 
@@ -25,7 +25,7 @@ Skopiuj katalog [`custom_components/danfoss_ally_room_manager`](custom_component
 Przejdź do **Ustawienia -> Urządzenia i usługi -> Dodaj integrację -> Danfoss Ally Room Manager** i skonfiguruj pokój w kreatorze (powtórz dla każdego z 3 pokoi):
 1. **Pokój i encje:** nazwa pokoju, głowica Danfoss Ally (ZHA), zewnętrzny termometr, czujnik(i) otwarcia okien (można wybrać kilka), opcjonalnie ręczny adres IEEE Zigbee (normalnie wykrywany automatycznie z ZHA).
 2. **Synchronizacja temperatury i okien:** interwał odświeżania (5–25 min, domyślnie 15 min), minimalna zmiana temperatury do natychmiastowego wysłania, opóźnienia otwarcia/zamknięcia okna, tryb *grzejnik zakryty*.
-3. **Ustawienia głowicy:** włączenie harmonogramu w głowicy, blokada rodzicielska, obrót ekranu o 180°, limity min/max, dzień rozruchu zaworu.
+3. **Ustawienia głowicy:** włączenie harmonogramu w głowicy, blokada rodzicielska, obrót ekranu o 180°, limity min/max, dzień i godzina rozruchu zaworu.
 4. **Harmonogram tygodniowy:** przedziały w formacie `GG:MM=TEMP`, np.:
    `06:00=21.0, 08:30=18.5, 16:00=21.5, 22:30=17.5`
    (maksymalnie 6 przełączeń dziennie w kolejności rosnącej; opcjonalnie osobno dla każdego z 7 dni).

@@ -6,7 +6,7 @@ A comprehensive Home Assistant (ZHA) integration for managing a room with a **Da
 - periodic and threshold-based forwarding of temperature from an external thermometer (e.g. Xiaomi Miot) to register `0x4015` of the thermostat (avoiding Danfoss's 35-minute timeout),
 - aggregation of one or more window sensors (e.g. Aqara T1), with configurable open and close delays, sent to register `0x4003`,
 - uploading a **weekly schedule** directly into the thermostat's memory (`set_weekly_schedule` on cluster `0x0201`), plus periodic RTC clock sync (`0x000A`), so the schedule keeps working even when HA is down,
-- hardware configuration of the thermostat from one place: covered-radiator mode (`0x4016`), child lock (`0x0204/0x0001`), 180° display rotation (`0x0204/0x4000`), min/max temperature limits (`0x0015`/`0x0016`) and valve exercise day (`0x4010`).
+- hardware configuration of the thermostat from one place: covered-radiator mode (`0x4016`), child lock (`0x0204/0x0001`), 180° display rotation (`0x0204/0x4000`), min/max temperature limits (`0x0015`/`0x0016`) and valve exercise day and time (`0x4010`/`0x4011`).
 
 The integration runs as a **background controller** on top of the existing ZHA `climate` entity. It does not create duplicate thermostats; for each room it exposes one device with status sensors, switches and sync buttons.
 
@@ -25,7 +25,7 @@ Copy the [`custom_components/danfoss_ally_room_manager`](custom_components/danfo
 Go to **Settings -> Devices & services -> Add integration -> Danfoss Ally Room Manager** and configure the room in the wizard (repeat for each of the 3 rooms):
 1. **Room and entities:** room name, Danfoss Ally thermostat (ZHA), external thermometer, window sensor(s) (several can be selected), optionally a manual Zigbee IEEE address (normally detected automatically from ZHA).
 2. **Temperature and window sync:** refresh interval (5–25 min, default 15 min), minimum temperature change for immediate sending, window open/close delays, *covered radiator* mode.
-3. **Thermostat settings:** enable the schedule in the thermostat, child lock, 180° display rotation, min/max limits, valve exercise day.
+3. **Thermostat settings:** enable the schedule in the thermostat, child lock, 180° display rotation, min/max limits, valve exercise day and time.
 4. **Weekly schedule:** time slots in the format `HH:MM=TEMP`, for example:
    `06:00=21.0, 08:30=18.5, 16:00=21.5, 22:30=17.5`
    (at most 6 transitions per day, in ascending order; optionally set separately for each of the 7 days).

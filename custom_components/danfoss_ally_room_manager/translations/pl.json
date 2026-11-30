@@ -32,7 +32,8 @@
           "viewing_direction_flipped": "Obróć wyświetlacz o 180°",
           "min_temp": "Minimalna temperatura zadana",
           "max_temp": "Maksymalna temperatura zadana",
-          "exercise_day": "Dzień tygodniowego rozruchu zaworu"
+          "exercise_day": "Dzień tygodniowego rozruchu zaworu",
+          "exercise_time": "Godzina tygodniowego rozruchu zaworu"
         }
       },
       "schedule": {
@@ -103,7 +104,8 @@
           "viewing_direction_flipped": "Obróć wyświetlacz o 180°",
           "min_temp": "Minimalna temperatura zadana",
           "max_temp": "Maksymalna temperatura zadana",
-          "exercise_day": "Dzień tygodniowego rozruchu zaworu"
+          "exercise_day": "Dzień tygodniowego rozruchu zaworu",
+          "exercise_time": "Godzina tygodniowego rozruchu zaworu"
         }
       },
       "schedule": {
