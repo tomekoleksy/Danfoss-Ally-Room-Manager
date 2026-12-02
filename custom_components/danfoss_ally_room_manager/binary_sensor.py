@@ -24,12 +24,10 @@ async def async_setup_entry(
 ) -> None:
     """Set up room binary sensors."""
     manager = entry.runtime_data
-    async_add_entities(
-        [
-            AllyRoomWindowBinarySensor(manager),
-            AllyExternalTempStaleBinarySensor(manager),
-        ]
-    )
+    entities: list[BinarySensorEntity] = [AllyRoomWindowBinarySensor(manager)]
+    if manager.external_temp_enabled:
+        entities.append(AllyExternalTempStaleBinarySensor(manager))
+    async_add_entities(entities)
 
 
 class AllyRoomWindowBinarySensor(AllyRoomEntity, BinarySensorEntity):

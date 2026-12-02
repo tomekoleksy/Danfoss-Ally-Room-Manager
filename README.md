@@ -23,8 +23,8 @@ Copy the [`custom_components/danfoss_ally_room_manager`](custom_components/danfo
 ## Room configuration (UI)
 
 Go to **Settings -> Devices & services -> Add integration -> Danfoss Ally Room Manager** and configure the room in the wizard (repeat for each of the 3 rooms):
-1. **Room and entities:** room name, Danfoss Ally thermostat (ZHA), external thermometer, window sensor(s) (several can be selected), optionally a manual Zigbee IEEE address (normally detected automatically from ZHA).
-2. **Temperature and window sync:** refresh interval (5–25 min, default 15 min), minimum temperature change for immediate sending, window open/close delays, *covered radiator* mode.
+1. **Room and entities:** room name, Danfoss Ally thermostat (ZHA), optionally an external thermometer, window sensor(s) (several can be selected), optionally a manual Zigbee IEEE address (normally detected automatically from ZHA).
+2. **Temperature and window sync:** refresh interval (5–25 min, default 15 min) and minimum temperature change for immediate sending (only when an external thermometer is set), window open/close delays, *covered radiator* mode.
 3. **Thermostat settings:** enable the schedule in the thermostat, child lock, 180° display rotation, min/max limits, valve exercise day and time.
 4. **Weekly schedule:** time slots in the format `HH:MM=TEMP`, for example:
    `06:00=21.0, 08:30=18.5, 16:00=21.5, 22:30=17.5`

@@ -3,11 +3,11 @@
     "step": {
       "user": {
         "title": "Konfiguracja pokoju Danfoss Ally",
-        "description": "Wybierz głowicę Danfoss Ally z ZHA, zewnętrzny termometr oraz czujnik(i) otwarcia okien.",
+        "description": "Wybierz głowicę Danfoss Ally z ZHA, opcjonalnie zewnętrzny termometr oraz czujnik(i) otwarcia okien.",
         "data": {
           "room_name": "Nazwa pokoju",
           "climate_entity": "Głowica Danfoss Ally (ZHA)",
-          "external_temp_entity": "Zewnętrzny termometr",
+          "external_temp_entity": "Zewnętrzny termometr (opcjonalnie)",
           "window_entities": "Czujnik(i) otwarcia okien",
           "ieee_override": "Ręczny adres IEEE Zigbee (opcjonalnie)"
         }
@@ -78,10 +78,10 @@
     "step": {
       "init": {
         "title": "Konfiguracja pokoju Danfoss Ally",
-        "description": "Zmień nazwę pokoju, termometr zewnętrzny, czujniki okien lub ręczny adres IEEE.",
+        "description": "Zmień nazwę pokoju, termometr zewnętrzny (opcjonalnie), czujniki okien lub ręczny adres IEEE.",
         "data": {
           "room_name": "Nazwa pokoju",
-          "external_temp_entity": "Zewnętrzny termometr",
+          "external_temp_entity": "Zewnętrzny termometr (opcjonalnie)",
           "window_entities": "Czujnik(i) otwarcia okien",
           "ieee_override": "Ręczny adres IEEE Zigbee (opcjonalnie)"
         }

@@ -3,11 +3,11 @@
     "step": {
       "user": {
         "title": "Danfoss Ally Room Setup",
-        "description": "Select the ZHA Danfoss Ally TRV, external room temperature sensor, and window contact sensor(s).",
+        "description": "Select the ZHA Danfoss Ally TRV, optional external room temperature sensor, and window contact sensor(s).",
         "data": {
           "room_name": "Room name",
           "climate_entity": "Danfoss Ally TRV (ZHA)",
-          "external_temp_entity": "External temperature sensor",
+          "external_temp_entity": "External temperature sensor (optional)",
           "window_entities": "Window contact sensor(s)",
           "ieee_override": "Manual Zigbee IEEE address (optional)"
         }
@@ -78,10 +78,10 @@
     "step": {
       "init": {
         "title": "Danfoss Ally Room Setup",
-        "description": "Update room name, external temperature sensor, window sensors, or manual IEEE override.",
+        "description": "Update room name, external temperature sensor (optional), window sensors, or manual IEEE override.",
         "data": {
           "room_name": "Room name",
-          "external_temp_entity": "External temperature sensor",
+          "external_temp_entity": "External temperature sensor (optional)",
           "window_entities": "Window contact sensor(s)",
           "ieee_override": "Manual Zigbee IEEE address (optional)"
         }

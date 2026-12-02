@@ -55,7 +55,11 @@ async def async_setup_entry(
 ) -> None:
     """Set up room action buttons."""
     manager = entry.runtime_data
-    async_add_entities(AllyRoomButton(manager, spec) for spec in BUTTON_SPECS)
+    async_add_entities(
+        AllyRoomButton(manager, spec)
+        for spec in BUTTON_SPECS
+        if spec.key != "sync_temperature" or manager.external_temp_enabled
+    )
 
 
 class AllyRoomButton(AllyRoomEntity, ButtonEntity):

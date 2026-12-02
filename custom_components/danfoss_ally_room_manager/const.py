@@ -34,6 +34,9 @@ ATTR_EXERCISE_DAY_OF_WEEK = 0x4010
 ATTR_EXERCISE_TRIGGER_TIME = 0x4011  # minutes since midnight, 0..1439
 ATTR_EXTERNAL_MEASURED_ROOM_SENSOR = 0x4015
 ATTR_RADIATOR_COVERED = 0x4016
+# Raw value written to 0x4015 to stop using an external sensor (-80.00 °C in centidegrees).
+# Unverified on hardware; see README. Used when no external temperature sensor is configured.
+EXTERNAL_TEMP_DISABLED_RAW = -8000
 
 # Thermostat Cluster (0x0201) commands
 CMD_SET_WEEKLY_SCHEDULE = 0x01

@@ -146,6 +146,29 @@ class TestZclBuildersAndConversions(unittest.TestCase):
         self.assertFalse(is_valid_ieee("00:15:8d"))
 
 
+class TestOptionalExternalTemperature(unittest.TestCase):
+    BASE = {
+        CONF_ROOM_NAME: "Kuchnia",
+        CONF_CLIMATE_ENTITY: "climate.kuchnia_ally",
+    }
+
+    def test_missing_sensor_yields_none(self) -> None:
+        cfg = RoomConfig.from_mapping(dict(self.BASE))
+        self.assertIsNone(cfg.external_temp_entity_id)
+
+    def test_empty_sensor_yields_none(self) -> None:
+        cfg = RoomConfig.from_mapping({**self.BASE, CONF_EXTERNAL_TEMP_ENTITY: "  "})
+        self.assertIsNone(cfg.external_temp_entity_id)
+
+    def test_empty_option_overrides_sensor_from_data(self) -> None:
+        # Clearing the sensor in the options flow must win over the value in entry.data.
+        cfg = RoomConfig.from_mapping(
+            {**self.BASE, CONF_EXTERNAL_TEMP_ENTITY: "sensor.kuchnia_temp"},
+            {CONF_EXTERNAL_TEMP_ENTITY: ""},
+        )
+        self.assertIsNone(cfg.external_temp_entity_id)
+
+
 class TestExerciseTime(unittest.TestCase):
     def test_parse_time_of_day_accepts_hh_mm_and_hh_mm_ss(self) -> None:
         self.assertEqual(parse_time_of_day("11:00"), 660)

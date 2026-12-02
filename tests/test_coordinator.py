@@ -311,5 +311,67 @@ class TestAllyRoomManager(unittest.IsolatedAsyncioTestCase):
             c[1] == "issue_zigbee_cluster_command" for c in self.hass.services.calls))
 
 
+class TestAllyRoomManagerWithoutExternalSensor(unittest.IsolatedAsyncioTestCase):
+    def setUp(self) -> None:
+        TIME_TRACKER.reset()
+        self.hass = FakeHass(is_running=True)
+        er.async_get(self.hass).entities.clear()
+        dr.async_get(self.hass).devices.clear()
+        er.async_get(self.hass).entities["climate.kuchnia"] = FakeEntityEntry(
+            entity_id="climate.kuchnia",
+            device_id="dev-kuchnia",
+        )
+        dr.async_get(self.hass).devices["dev-kuchnia"] = FakeDeviceEntry(
+            id="dev-kuchnia",
+            identifiers={("zha", "11:22:33:44:55:66:77:99")},
+        )
+        self.hass.states.set("binary_sensor.kuchnia_okno", "off")
+        self.entry = FakeConfigEntry(
+            entry_id="entry-2",
+            data={
+                CONF_ROOM_NAME: "Kuchnia",
+                CONF_CLIMATE_ENTITY: "climate.kuchnia",
+                CONF_WINDOW_ENTITIES: ["binary_sensor.kuchnia_okno"],
+                CONF_WINDOW_OPEN_DELAY: 0,
+                CONF_WINDOW_CLOSE_DELAY: 0,
+            },
+        )
+        self.manager = AllyRoomManager(self.hass, self.entry)
+
+    async def asyncTearDown(self) -> None:
+        await self.manager.async_unload()
+
+    async def test_no_temperature_listeners_and_disable_marker_written(self) -> None:
+        await self.manager.async_start()
+
+        self.assertFalse(self.manager.external_temp_enabled)
+        self.assertEqual(self.manager.last_sync_status, "ok")
+        self.assertFalse(self.manager.external_temp_is_stale)
+        self.assertNotIn(("sensor.kuchnia_temp",), TIME_TRACKER.state_listeners)
+
+        def temp_values() -> list[int]:
+            return [
+                c[2]["value"]
+                for c in self.hass.services.calls
+                if c[2].get("attribute") == ATTR_EXTERNAL_MEASURED_ROOM_SENSOR
+            ]
+
+        # Full sync on startup writes the disable marker once.
+        self.assertEqual(temp_values(), [-8000])
+
+        self.hass.services.calls.clear()
+        await self.manager.async_sync_temperature(force=True)
+        self.assertEqual(temp_values(), [-8000])
+
+    async def test_window_sync_still_works_without_sensor(self) -> None:
+        await self.manager.async_start()
+        window_calls = [
+            c
+            for c in self.hass.services.calls
+            if c[2].get("attribute") == ATTR_EXTERNAL_OPEN_WINDOW_DETECTED
+        ]
+        self.assertEqual(len(window_calls), 1)
+
+
 if __name__ == "__main__":
     unittest.main()

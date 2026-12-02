@@ -134,7 +134,7 @@ class RoomConfig:
 
     room_name: str
     climate_entity_id: str
-    external_temp_entity_id: str
+    external_temp_entity_id: str | None
     window_entity_ids: tuple[str, ...]
     ieee_override: str | None
 
@@ -195,6 +195,9 @@ class RoomConfig:
                 days_map[day_key] = slots
                 raw_fields[day_key] = format_schedule_text(slots)
 
+        external_temp_raw = str(merged.get(CONF_EXTERNAL_TEMP_ENTITY, "") or "").strip()
+        external_temp_entity_id = external_temp_raw or None
+
         ieee_raw = str(merged.get(CONF_IEEE_OVERRIDE, "") or "").strip()
         ieee_override = ieee_raw.lower() if ieee_raw else None
 
@@ -220,7 +223,7 @@ class RoomConfig:
         return cls(
             room_name=str(merged[CONF_ROOM_NAME]).strip(),
             climate_entity_id=str(merged[CONF_CLIMATE_ENTITY]).strip(),
-            external_temp_entity_id=str(merged[CONF_EXTERNAL_TEMP_ENTITY]).strip(),
+            external_temp_entity_id=external_temp_entity_id,
             window_entity_ids=window_ids,
             ieee_override=ieee_override,
             temp_refresh_minutes=int(

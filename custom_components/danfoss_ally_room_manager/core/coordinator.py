@@ -86,6 +86,11 @@ class AllyRoomManager:
     # --- state exposed to entities -------------------------------------------
 
     @property
+    def external_temp_enabled(self) -> bool:
+        """True if an external temperature sensor is configured for this room."""
+        return self.temperature.enabled
+
+    @property
     def current_external_temp(self) -> float | None:
         return self.temperature.current_temp
 
@@ -161,13 +166,14 @@ class AllyRoomManager:
             unsub()
 
     def _setup_listeners(self) -> None:
-        self._unsubs.append(
-            async_track_state_change_event(
-                self.hass,
-                [self.config.external_temp_entity_id],
-                self.temperature.handle_state_change,
+        if self.config.external_temp_entity_id is not None:
+            self._unsubs.append(
+                async_track_state_change_event(
+                    self.hass,
+                    [self.config.external_temp_entity_id],
+                    self.temperature.handle_state_change,
+                )
             )
-        )
 
         if self.config.window_entity_ids:
             self._unsubs.append(
@@ -199,7 +205,7 @@ class AllyRoomManager:
             # Earlier full sync could not run (e.g. ZHA device not yet resolved).
             await self.async_full_sync()
             return
-        await self.temperature.sync(force=True)
+        await self.async_sync_temperature(force=True)
 
     async def _handle_periodic_time_sync(self, _now: datetime) -> None:
         await self.async_sync_time()
@@ -251,8 +257,21 @@ class AllyRoomManager:
     # --- synchronization ------------------------------------------------------
 
     async def async_sync_temperature(self, *, force: bool = True) -> None:
-        """Push external temperature sensor reading to Danfoss Ally."""
-        await self.temperature.sync(force=force)
+        """Push external temperature sensor reading, or disable it if no sensor is set."""
+        if self.temperature.enabled:
+            await self.temperature.sync(force=force)
+            return
+        await self._async_disable_external_temperature()
+
+    async def _async_disable_external_temperature(self) -> None:
+        ieee = self._ensure_ieee()
+        if ieee is None:
+            return
+        try:
+            await self.client.async_disable_external_temperature(ieee)
+            self._record_ok()
+        except Exception as err:  # noqa: BLE001
+            self._record_error(f"Disabling external temperature failed: {err}")
 
     async def async_sync_time(self) -> None:
         """Synchronize TRV RTC clock and timezone."""
@@ -322,7 +341,7 @@ class AllyRoomManager:
         self._full_sync_pending = False
         await self.async_sync_settings()
         await self.async_sync_schedule()
-        await self.temperature.sync(force=True)
+        await self.async_sync_temperature(force=True)
         if self.config.window_entity_ids:
             await self.windows.async_apply_current()
 

@@ -23,8 +23,8 @@ Skopiuj katalog [`custom_components/danfoss_ally_room_manager`](custom_component
 ## Konfiguracja pokoju (UI)
 
 Przejdź do **Ustawienia -> Urządzenia i usługi -> Dodaj integrację -> Danfoss Ally Room Manager** i skonfiguruj pokój w kreatorze (powtórz dla każdego z 3 pokoi):
-1. **Pokój i encje:** nazwa pokoju, głowica Danfoss Ally (ZHA), zewnętrzny termometr, czujnik(i) otwarcia okien (można wybrać kilka), opcjonalnie ręczny adres IEEE Zigbee (normalnie wykrywany automatycznie z ZHA).
-2. **Synchronizacja temperatury i okien:** interwał odświeżania (5–25 min, domyślnie 15 min), minimalna zmiana temperatury do natychmiastowego wysłania, opóźnienia otwarcia/zamknięcia okna, tryb *grzejnik zakryty*.
+1. **Pokój i encje:** nazwa pokoju, głowica Danfoss Ally (ZHA), opcjonalnie zewnętrzny termometr, czujnik(i) otwarcia okien (można wybrać kilka), opcjonalnie ręczny adres IEEE Zigbee (normalnie wykrywany automatycznie z ZHA).
+2. **Synchronizacja temperatury i okien:** interwał odświeżania (5–25 min, domyślnie 15 min) i minimalna zmiana temperatury do natychmiastowego wysłania (tylko gdy ustawiono zewnętrzny termometr), opóźnienia otwarcia/zamknięcia okna, tryb *grzejnik zakryty*.
 3. **Ustawienia głowicy:** włączenie harmonogramu w głowicy, blokada rodzicielska, obrót ekranu o 180°, limity min/max, dzień i godzina rozruchu zaworu.
 4. **Harmonogram tygodniowy:** przedziały w formacie `GG:MM=TEMP`, np.:
    `06:00=21.0, 08:30=18.5, 16:00=21.5, 22:30=17.5`

@@ -70,9 +70,11 @@ def _build_room_schema(defaults: Mapping[str, Any], *, is_options: bool) -> vol.
         )
 
     fields[
-        vol.Required(
+        vol.Optional(
             CONF_EXTERNAL_TEMP_ENTITY,
-            default=defaults.get(CONF_EXTERNAL_TEMP_ENTITY, ""),
+            description={
+                "suggested_value": defaults.get(CONF_EXTERNAL_TEMP_ENTITY) or None
+            },
         )
     ] = selector.EntitySelector(
         selector.EntitySelectorConfig(domain="sensor", device_class="temperature")
@@ -98,67 +100,76 @@ def _build_room_schema(defaults: Mapping[str, Any], *, is_options: bool) -> vol.
     return vol.Schema(fields)
 
 
-def _build_behavior_schema(defaults: Mapping[str, Any]) -> vol.Schema:
-    return vol.Schema(
-        {
+def _build_behavior_schema(
+    defaults: Mapping[str, Any], *, with_temperature: bool
+) -> vol.Schema:
+    fields: dict[Any, Any] = {}
+    if with_temperature:
+        fields[
             vol.Required(
                 CONF_TEMP_REFRESH_MINUTES,
                 default=defaults.get(
                     CONF_TEMP_REFRESH_MINUTES, DEFAULT_TEMP_REFRESH_MINUTES
                 ),
-            ): selector.NumberSelector(
-                selector.NumberSelectorConfig(
-                    min=MIN_TEMP_REFRESH_MINUTES,
-                    max=MAX_TEMP_REFRESH_MINUTES,
-                    step=1,
-                    unit_of_measurement="min",
-                    mode=selector.NumberSelectorMode.BOX,
-                )
-            ),
+            )
+        ] = selector.NumberSelector(
+            selector.NumberSelectorConfig(
+                min=MIN_TEMP_REFRESH_MINUTES,
+                max=MAX_TEMP_REFRESH_MINUTES,
+                step=1,
+                unit_of_measurement="min",
+                mode=selector.NumberSelectorMode.BOX,
+            )
+        )
+        fields[
             vol.Required(
                 CONF_TEMP_MIN_DELTA,
                 default=defaults.get(CONF_TEMP_MIN_DELTA, DEFAULT_TEMP_MIN_DELTA),
-            ): selector.NumberSelector(
-                selector.NumberSelectorConfig(
-                    min=0.1,
-                    max=2.0,
-                    step=0.1,
-                    unit_of_measurement="°C",
-                    mode=selector.NumberSelectorMode.BOX,
-                )
-            ),
-            vol.Required(
-                CONF_WINDOW_OPEN_DELAY,
-                default=defaults.get(CONF_WINDOW_OPEN_DELAY, DEFAULT_WINDOW_OPEN_DELAY),
-            ): selector.NumberSelector(
-                selector.NumberSelectorConfig(
-                    min=0,
-                    max=300,
-                    step=5,
-                    unit_of_measurement="s",
-                    mode=selector.NumberSelectorMode.BOX,
-                )
-            ),
-            vol.Required(
-                CONF_WINDOW_CLOSE_DELAY,
-                default=defaults.get(
-                    CONF_WINDOW_CLOSE_DELAY, DEFAULT_WINDOW_CLOSE_DELAY
-                ),
-            ): selector.NumberSelector(
-                selector.NumberSelectorConfig(
-                    min=0,
-                    max=300,
-                    step=5,
-                    unit_of_measurement="s",
-                    mode=selector.NumberSelectorMode.BOX,
-                )
-            ),
-            vol.Required(
-                CONF_RADIATOR_COVERED,
-                default=defaults.get(CONF_RADIATOR_COVERED, False),
-            ): selector.BooleanSelector(),
-        }
+            )
+        ] = selector.NumberSelector(
+            selector.NumberSelectorConfig(
+                min=0.1,
+                max=2.0,
+                step=0.1,
+                unit_of_measurement="°C",
+                mode=selector.NumberSelectorMode.BOX,
+            )
+        )
+    fields[
+        vol.Required(
+            CONF_WINDOW_OPEN_DELAY,
+            default=defaults.get(CONF_WINDOW_OPEN_DELAY, DEFAULT_WINDOW_OPEN_DELAY),
+        )
+    ] = selector.NumberSelector(
+        selector.NumberSelectorConfig(
+            min=0,
+            max=300,
+            step=5,
+            unit_of_measurement="s",
+            mode=selector.NumberSelectorMode.BOX,
+        )
     )
+    fields[
+        vol.Required(
+            CONF_WINDOW_CLOSE_DELAY,
+            default=defaults.get(CONF_WINDOW_CLOSE_DELAY, DEFAULT_WINDOW_CLOSE_DELAY),
+        )
+    ] = selector.NumberSelector(
+        selector.NumberSelectorConfig(
+            min=0,
+            max=300,
+            step=5,
+            unit_of_measurement="s",
+            mode=selector.NumberSelectorMode.BOX,
+        )
+    )
+    fields[
+        vol.Required(
+            CONF_RADIATOR_COVERED,
+            default=defaults.get(CONF_RADIATOR_COVERED, False),
+        )
+    ] = selector.BooleanSelector()
+    return vol.Schema(fields)
 
 
 def _build_device_settings_schema(defaults: Mapping[str, Any]) -> vol.Schema:
@@ -327,7 +338,10 @@ class AllyRoomConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
 
         return self.async_show_form(
             step_id="behavior",
-            data_schema=_build_behavior_schema(self._collected),
+            data_schema=_build_behavior_schema(
+                self._collected,
+                with_temperature=bool(self._collected.get(CONF_EXTERNAL_TEMP_ENTITY)),
+            ),
         )
 
     async def async_step_device_settings(
@@ -416,6 +430,12 @@ class AllyRoomOptionsFlow(config_entries.OptionsFlow):
             errors = _validate_room_step(self.hass, user_input, climate_entity_id)
             if not errors:
                 self._collected.update(user_input)
+                # A cleared optional field is absent from user_input. Store an
+                # explicit empty value: options override data, so omitting the key
+                # would silently resurrect the old sensor.
+                self._collected[CONF_EXTERNAL_TEMP_ENTITY] = (
+                    user_input.get(CONF_EXTERNAL_TEMP_ENTITY) or ""
+                )
                 return await self.async_step_behavior()
 
         return self.async_show_form(
@@ -434,9 +454,13 @@ class AllyRoomOptionsFlow(config_entries.OptionsFlow):
             self._collected.update(user_input)
             return await self.async_step_device_settings()
 
+        defaults = self._current_defaults()
         return self.async_show_form(
             step_id="behavior",
-            data_schema=_build_behavior_schema(self._current_defaults()),
+            data_schema=_build_behavior_schema(
+                defaults,
+                with_temperature=bool(defaults.get(CONF_EXTERNAL_TEMP_ENTITY)),
+            ),
         )
 
     async def async_step_device_settings(

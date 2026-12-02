@@ -10,6 +10,7 @@ from homeassistant.core import HomeAssistant
 from homeassistant.helpers import device_registry as dr, entity_registry as er
 
 from ..const import (
+    EXTERNAL_TEMP_DISABLED_RAW,
     ATTR_EXERCISE_DAY_OF_WEEK,
     ATTR_EXERCISE_TRIGGER_TIME,
     ATTR_EXTERNAL_MEASURED_ROOM_SENSOR,
@@ -176,6 +177,16 @@ class ZhaDanfossClient:
             CLUSTER_THERMOSTAT,
             ATTR_EXTERNAL_MEASURED_ROOM_SENSOR,
             celsius_to_centidegrees(temp_c),
+            manufacturer=DANFOSS_MANUFACTURER_CODE,
+        )
+
+    async def async_disable_external_temperature(self, ieee: str) -> None:
+        """Write the disable marker to 0x4015 so the TRV uses its own sensor."""
+        await self.async_set_attribute(
+            ieee,
+            CLUSTER_THERMOSTAT,
+            ATTR_EXTERNAL_MEASURED_ROOM_SENSOR,
+            EXTERNAL_TEMP_DISABLED_RAW,
             manufacturer=DANFOSS_MANUFACTURER_CODE,
         )
 

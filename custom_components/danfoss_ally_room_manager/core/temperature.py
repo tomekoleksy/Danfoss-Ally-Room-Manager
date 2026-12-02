@@ -40,7 +40,7 @@ class TemperatureSync:
         hass: HomeAssistant,
         *,
         room_name: str,
-        sensor_entity_id: str,
+        sensor_entity_id: str | None,
         min_delta: float,
         write: Callable[[float], Awaitable[bool]],
         notify: Callable[[], None],
@@ -59,7 +59,14 @@ class TemperatureSync:
         self._stale_timer: CALLBACK_TYPE | None = None
         self._deferred_timer: CALLBACK_TYPE | None = None
 
+    @property
+    def enabled(self) -> bool:
+        """True if an external sensor is configured; otherwise the TRV uses its own."""
+        return self._sensor_entity_id is not None
+
     def read_initial_state(self) -> None:
+        if self._sensor_entity_id is None:
+            return
         self.current_temp = parse_float_state(
             self._hass.states.get(self._sensor_entity_id)
         )
@@ -67,6 +74,8 @@ class TemperatureSync:
     @property
     def is_stale(self) -> bool:
         """True if no temperature was accepted by the TRV within the timeout."""
+        if not self.enabled:
+            return False
         if self.last_sent_at is None:
             return True
         age = (dt_util.utcnow() - self.last_sent_at).total_seconds()
@@ -93,6 +102,8 @@ class TemperatureSync:
 
     async def sync(self, *, force: bool) -> None:
         """Read the sensor and send it to the TRV (unless rate-limited and not forced)."""
+        if self._sensor_entity_id is None:
+            return
         temp_c = parse_float_state(self._hass.states.get(self._sensor_entity_id))
         if temp_c is None:
             _LOGGER.debug(
